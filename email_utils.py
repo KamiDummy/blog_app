@@ -33,15 +33,12 @@ async def send_email(
         start_tls=settings.mail_use_tls,
     )
 
-    async def send_password_reset_email(
-        to_email: str, username: str, token: str
-    ) -> None:
-        reset_url = f"{settings.frontend_url}/reset-password?token={token}"
 
-        template = templates.env.get_template("email/password_reset.html")
-        html_content = template.render(reset_url=reset_url, username=username)
-
-        plain_text = f"""Hi {username},
+async def send_password_reset_email(to_email: str, username: str, token: str) -> None:
+    reset_url = f"{settings.frontend_url}/reset-password?token={token}"
+    template = templates.env.get_template("email/password_reset.html")
+    html_content = template.render(reset_url=reset_url, username=username)
+    plain_text = f"""Hi {username},
 
 You requested to reset your password. Click the link below to set a new password:
 
