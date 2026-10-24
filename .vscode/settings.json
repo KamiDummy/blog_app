@@ -1,3 +1,4 @@
 {
-  "cSpell.words": ["endfor"]
+  "cSpell.words": ["endfor"],
+  "python.terminal.useEnvFile": true
 }
