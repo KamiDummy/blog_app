@@ -123,51 +123,6 @@ async def get_current_user(current_user: CurrentUser):
     return current_user
 
 
-async def forgot_password(
-    request_data: ForgotPasswordRequest,
-    background_tasks: BackgroundTasks,
-    db: Annotated[AsyncSession, Depends(get_db)],
-):
-    result = await db.execute(
-        select(models.User).where(
-            func.lower(models.User.email) == request_data.email.lower(),
-        ),
-    )
-    user = result.scalars().first()
-
-    if user:
-        await db.execute(
-            sql_delete(models.PasswordResetToken).where(
-                models.PasswordResetToken.user_id == user.id,
-            ),
-        )
-
-        token = generate_reset_token()
-        token_hash = hash_reset_token(token)
-        expires_at = datetime.now(UTC) + timedelta(
-            minutes=settings.reset_token_expire_minutes
-        )
-
-        reset_token = models.PasswordResetToken(
-            user_id=user.id,
-            token_hash=token_hash,
-            expires_at=expires_at,
-        )
-        db.add(reset_token)
-        await db.commit()
-
-        background_tasks.add_task(
-            send_password_reset_email,
-            to_email=user.email,
-            username=user.username,
-            token=token,
-        )
-
-    return {
-        "message": "If an account exists with this email, you will receive password reset instructions."
-    }
-
-
 @router.post("/reset-password", status_code=status.HTTP_200_OK)
 async def reset_password(
     request_data: ResetPasswordRequest,
