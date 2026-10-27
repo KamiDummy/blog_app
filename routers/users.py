@@ -313,7 +313,7 @@ async def update_user(
     if user_id != current_user.id:
         raise HTTPException(
             status_code=status.HTTP_403_FORBIDDEN,
-            detail="Not authorize to update this user",
+            detail="Not authorized to update this user",
         )
     result = await db.execute(select(models.User).where(models.User.id == user_id))
     user = result.scalars().first()
@@ -374,7 +374,7 @@ async def delete_user(
     if user_id != current_user.id:
         raise HTTPException(
             status_code=status.HTTP_403_FORBIDDEN,
-            detail="Not authorize to delete this user",
+            detail="Not authorized to delete this user",
         )
     if not user:
         raise HTTPException(
