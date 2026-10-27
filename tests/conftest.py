@@ -1,5 +1,7 @@
+import asyncio
 import os
 from collections.abc import AsyncGenerator
+import selectors
 
 ## Test DB and Bucket
 
@@ -34,7 +36,10 @@ pytest_plugins = ["anyio"]
 
 @pytest.fixture(scope="session")
 def anyio_backend():
-    return "asyncio"
+    return (
+        "asyncio",
+        {"loop_factory": lambda: asyncio.SelectorEventLoop(selectors.SelectSelector())},
+    )
 
 
 @pytest.fixture(scope="session")
