@@ -1,10 +1,10 @@
 [project]
 name = "blog-app"
 version = "0.1.0"
-description = "Add your description here"
+description = "A full-stack blog platform built with FastAPI"
 readme = "README.md"
 authors = [
-    { name = "Kami", email = "pin.inci@hotmail.com" }
+    { name = "Artur Kamus", email = "pin.inci@hotmail.com" }
 ]
 requires-python = ">=3.14"
 dependencies = [
