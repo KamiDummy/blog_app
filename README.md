@@ -7,6 +7,8 @@ server-rendered frontend and an automated test suite.
 **Live site:** [blog.kamidummy.com](https://blog.kamidummy.com) ·
 **API docs:** [blog.kamidummy.com/docs](https://blog.kamidummy.com/docs)
 
+![FastAPI Blog home page](docs/screenshot.png)
+
 ## Features
 
 - Registration and login with JWT access tokens and Argon2 password hashing
